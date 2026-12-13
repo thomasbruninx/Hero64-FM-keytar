@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hero64-fm-keytar"
+version = "0.1.0"
+description = "Use a Guitar Hero Live PS3/Wii U guitar as a MIDI controller"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "hidapi>=0.15,<0.17",
+    "python-rtmidi>=1.5.8,<2",
+    "libusb-package>=1.0; sys_platform == 'darwin'",
+    "pyusb>=1.2; sys_platform == 'darwin'",
+]
+
+[project.scripts]
+hero64 = "hero64.cli:main"
+hero64-gui = "hero64.gui:main"
+
+[project.optional-dependencies]
+gui = ["PyQt6>=6.6,<7"]
+
+[tool.setuptools]
+packages = ["hero64"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+hero64 = ["data/guitar-chords.json", "data/chords-db-LICENSE.txt"]
